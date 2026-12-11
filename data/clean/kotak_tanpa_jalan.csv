@@ -37,7 +37,7 @@ id_kotak,label_ada_ritel,penyebab
 262,0,rawa atau bakau
 263,0,lahan terbuka
 264,0,lahan terbuka
-271,0,laut atau belum terpetakan
+271,1,laut atau belum terpetakan
 300,0,laut atau belum terpetakan
 301,0,laut atau belum terpetakan
 304,0,laut atau belum terpetakan
@@ -128,7 +128,7 @@ id_kotak,label_ada_ritel,penyebab
 876,0,laut atau belum terpetakan
 889,0,industri atau pelabuhan
 891,0,industri atau pelabuhan
-892,0,industri atau pelabuhan
+892,1,industri atau pelabuhan
 893,0,industri atau pelabuhan
 917,0,laut atau belum terpetakan
 918,0,rawa atau bakau
@@ -190,7 +190,7 @@ id_kotak,label_ada_ritel,penyebab
 1156,0,lahan terbuka
 1157,0,industri atau pelabuhan
 1158,0,industri atau pelabuhan
-1160,0,industri atau pelabuhan
+1160,1,industri atau pelabuhan
 1161,0,industri atau pelabuhan
 1162,0,industri atau pelabuhan
 1164,0,laut atau belum terpetakan
@@ -216,7 +216,7 @@ id_kotak,label_ada_ritel,penyebab
 1209,0,industri atau pelabuhan
 1210,0,perairan
 1211,0,militer
-1212,0,militer
+1212,1,militer
 1229,0,lahan terbuka
 1230,0,lahan terbuka
 1233,0,lahan terbuka

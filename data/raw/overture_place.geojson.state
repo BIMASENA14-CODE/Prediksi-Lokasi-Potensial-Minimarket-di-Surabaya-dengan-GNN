@@ -1,0 +1,14 @@
+{
+  "last_release": "2026-11-18.0",
+  "last_run": "2026-12-11T02:50:56.142122+00:00",
+  "theme": "places",
+  "type": "place",
+  "bbox": {
+    "xmin": 112.5915698,
+    "ymin": -7.3514405,
+    "xmax": 112.8466755,
+    "ymax": -7.1842308
+  },
+  "backend": "geojson",
+  "output": "c:\\Users\\Bima Sena\\Downloads\\UASS\\data\\raw\\overture_place.geojson"
+}
