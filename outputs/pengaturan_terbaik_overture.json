@@ -1,0 +1,14 @@
+{
+  "GCN": {
+    "ukuran_tersembunyi": 64,
+    "dropout": 0.3,
+    "laju_belajar": 0.01,
+    "jumlah_lapisan": 1
+  },
+  "GraphSAGE": {
+    "ukuran_tersembunyi": 32,
+    "dropout": 0.5,
+    "laju_belajar": 0.01,
+    "jumlah_lapisan": 2
+  }
+}
