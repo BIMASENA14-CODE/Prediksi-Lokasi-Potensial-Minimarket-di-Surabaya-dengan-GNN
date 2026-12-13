@@ -24,7 +24,6 @@ Proyek UAS mata kuliah Graf Sains Data (S1 Sains Data, UNESA), topik node predic
 │   ├── raw/                                data mentah (OSM, Overture, tempat kegiatan)
 │   └── clean/                              kotak dan busur yang dipakai model
 ├── outputs/                                tabel hasil, grafik, dan peta
-├── docs/                                   presentasi akhir dan peta yang bisa di-zoom
 └── requirements.txt
 ```
 
@@ -60,7 +59,7 @@ Daftar 20 kandidat teratas (kotak berlabel 0 dengan peluang tertinggi) ada di `o
 | 4 | 572 | 0,813 |
 | 5 | 671 | 0,812 |
 
-Petanya ada di `outputs/peta_lokasi_potensial_overture.png`. Untuk melihat kandidat di peta wilayah dengan batas kecamatan, buka `docs/Peta_Zoom_Kandidat_Minimarket_Surabaya.html` di peramban lalu geser dan zoom dengan mouse.
+Petanya ada di `outputs/peta_lokasi_potensial_overture.png`.
 
 ## Catatan
 
