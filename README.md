@@ -14,12 +14,12 @@ Proyek UAS mata kuliah Graf Sains Data (S1 Sains Data, UNESA), topik node predic
 
 ```text
 .
-├── 01_akuisisi_data_osm.ipynb              ambil data OpenStreetMap, buat kotak dan busur
-├── 02_akuisisi_data_overture.ipynb         ambil data Overture Maps, buat ulang label dan fitur
-├── 03_eda_dan_pembersihan_osm.ipynb        EDA, buang kotak tanpa jalan, tambah fitur (versi OSM)
-├── 04_eda_dan_pembersihan_overture.ipynb   EDA, pembersihan, dan fitur (versi Overture)
-├── 05_model_gcn_graphsage_osm.ipynb        pelatihan model, versi awal
-├── 06_model_gcn_graphsage_overture.ipynb   pelatihan model, pencarian pengaturan, hasil akhir
+├── akuisisi_data_minimarket.ipynb          ambil data OpenStreetMap, buat kotak dan busur
+├── akuisisi_data(overture).ipynb           ambil data Overture Maps, buat ulang label dan fitur
+├── eda_dan_pembersihan.ipynb               EDA, buang kotak tanpa jalan, tambah fitur (versi OSM)
+├── eda (overture).ipynb                    EDA, pembersihan, dan fitur (versi Overture)
+├── model_gcn_graphsage.ipynb               pelatihan model, versi awal
+├── model_gcn_graphsage_overture_fix.ipynb  pelatihan model, pencarian pengaturan, hasil akhir
 ├── data/
 │   ├── raw/                                data mentah (OSM, Overture, tempat kegiatan)
 │   └── clean/                              kotak dan busur yang dipakai model
@@ -31,8 +31,8 @@ Proyek UAS mata kuliah Graf Sains Data (S1 Sains Data, UNESA), topik node predic
 
 Jalankan dari folder utama repository, karena semua notebook membaca `data/` dan menulis ke `outputs/` dengan alamat relatif.
 
-1. Notebook 01 dan 03, lalu 05, adalah jalur OpenStreetMap.
-2. Notebook 02, 04, dan 06 adalah jalur Overture dan dipakai untuk hasil akhir. Notebook 02 butuh paket `overturemaps` dan koneksi internet.
+1. `akuisisi_data_minimarket`, `eda_dan_pembersihan`, lalu `model_gcn_graphsage` adalah jalur OpenStreetMap.
+2. `akuisisi_data(overture)`, `eda (overture)`, lalu `model_gcn_graphsage_overture_fix` adalah jalur Overture dan dipakai untuk hasil akhir. Notebook akuisisi Overture butuh paket `overturemaps` dan koneksi internet.
 
 Kedua jalur menulis ke nama berkas yang sama di `data/clean/`, jadi jalur yang dijalankan terakhir menimpa yang sebelumnya. Isi `data/clean/` saat ini adalah versi Overture.
 
@@ -65,7 +65,7 @@ Petanya ada di `outputs/peta_lokasi_potensial_overture.png`.
 
 - Label berasal dari data terbuka, jadi kotak berlabel 0 bisa saja sudah punya toko yang belum tercatat.
 - Peluang tinggi berarti ciri kawasannya mirip kotak yang sudah punya minimarket. Itu bukan jaminan lokasinya menguntungkan. Model tidak memakai omzet, sewa, atau pesaing.
-- Berkas di `outputs/` tanpa akhiran `_overture` dihasilkan notebook 05 dan memakai isi `data/clean/` saat notebook itu dijalankan. Hasil yang dilaporkan ada di berkas berakhiran `_overture`.
+- Berkas di `outputs/` tanpa akhiran `_overture` dihasilkan `model_gcn_graphsage.ipynb` dan memakai isi `data/clean/` saat notebook itu dijalankan. Hasil yang dilaporkan ada di berkas berakhiran `_overture`.
 - Berkas `data/raw/overture_place.geojson` cukup besar (sekitar 77 MB). Rilis Overture yang dipakai tercatat di `overture_place.geojson.state`.
 
 ## Anggota kelompok
