@@ -32,7 +32,7 @@ Proyek UAS mata kuliah Graf Sains Data (S1 Sains Data, UNESA), topik node predic
 - **Pengaturan terpilih:** GCN 1 lapisan, ukuran 64, dropout 0,3, laju belajar 0,01. GraphSAGE 2 lapisan, ukuran 32, dropout 0,5, laju belajar 0,01 (`outputs/pengaturan_terbaik_overture.json`).
 - **Pengulangan akhir:** angka acak 0 sampai 9, pelatihan full-batch.
 - Akurasi tidak dipakai sebagai ukuran karena menjawab "belum ada" untuk semua kotak sudah benar sekitar 69%.
-- 
+  
 ## Isi repository
 
 ```text
@@ -131,7 +131,17 @@ Berkas `outputs/cek_manual_google_maps_overture.csv` berisi 55 kotak untuk diper
 - Peluang tinggi berarti ciri kawasannya mirip kotak yang sudah punya minimarket. Itu bukan jaminan lokasinya menguntungkan. Model tidak memakai omzet, sewa, atau pesaing.
 - Berkas di `outputs/` tanpa akhiran `_overture` dihasilkan `model_gcn_graphsage.ipynb` dan memakai isi `data/clean/` saat notebook itu dijalankan. Hasil yang dilaporkan ada di berkas berakhiran `_overture`.
 - Berkas `data/raw/overture_place.geojson` cukup besar (sekitar 77 MB). Rilis Overture yang dipakai tercatat di `overture_place.geojson.state`.
+- Label dan fitur komersial (restoran, bank, SPBU) pada versi Overture berasal dari sumber yang sama, dan toko dikenali dari teks nama. Pengaruhnya belum diuji.
+- Data uji hanya sekitar 161 kotak per pembagian, sehingga simpangan baku antarpengulangan besar (0,05 sampai 0,07). Hasil juga baru dari satu kota dan satu ukuran kotak (500 m).
+- Kotak di pantai dan batas kota punya lebih sedikit tetangga, sehingga informasinya lebih sedikit.
 
+## Akuisisi data Overture Maps
+
+- **Tema dan tipe:** `places` / `place`, diambil dengan paket `overturemaps` untuk kotak pembatas Surabaya (bujur 112,5916 sampai 112,8467, lintang −7,3514 sampai −7,1842).
+- **Rilis:** `2026-11-18.0`.
+- **Tanggal pengambilan:** 11 Desember 2026.
+- **Hasil:** 486 toko ritel modern dikenali dari teks nama, dibanding 261 pada OpenStreetMap.
+  
 ## Anggota kelompok
 
 - Bima Sena (24031554214), ketua
