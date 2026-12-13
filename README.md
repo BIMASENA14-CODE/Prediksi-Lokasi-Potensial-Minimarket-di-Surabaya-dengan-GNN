@@ -10,6 +10,29 @@ Proyek UAS mata kuliah Graf Sains Data (S1 Sains Data, UNESA), topik node predic
 - Model: GCN dan GraphSAGE dengan susunan yang sama. Pengaturan dicari dari 24 kombinasi per model memakai data validasi, hasil akhir dari 10 pengulangan dengan pembagian data 70/15/15.
 - Ukuran utama: PR-AUC, karena kotak berlabel 1 hanya sekitar 31 persen.
 
+## Perubahan sejak proposal
+
+| Hal | Proposal | Sekarang | Alasan |
+|---|---|---|---|
+| Sumber toko | OpenStreetMap saja (261 toko) | OpenStreetMap (261) dan Overture Maps (486) | Skor model pada OSM rendah |
+| Kotak berlabel 1 | 187 dari 1.069 (17,5%) | OSM 187 (17,5%), Overture 331 (31,0%) | Mengikuti jumlah toko tiap sumber |
+| Fitur per kotak | 8 | 16 | Skor dengan 8 fitur rendah |
+| Bobot busur | Jumlah ruas jalan | log(1 + jumlah ruas jalan) | Supaya selisih bobot tidak terlalu lebar |
+| Lapisan GNN | 2 untuk kedua model | Dicari 1 sampai 3 (GCN terpilih 1, GraphSAGE 2) | Tidak ada dasar tetap memilih 2 |
+| Pengaturan lain | Tetap (ukuran 32, dropout 0,3) | Dicari dari 24 kombinasi per model | Supaya tidak ditentukan sembarang |
+| Pengulangan | 5 pembagian data | 10 pembagian data | Skor naik-turun, rata-rata lebih stabil |
+
+## Ringkasan metode
+
+- **Pembagian data:** berstrata 70/15/15, yaitu 748 kotak latih, 160 validasi, dan 161 uji.
+- **Jenis pembelajaran:** transductive. Seluruh graf masuk sekaligus, label kotak validasi dan uji disembunyikan saat pelatihan.
+- **Pra-proses:** fitur diubah dengan log(1 + x), lalu distandarkan memakai rata-rata dan simpangan baku data latih saja.
+- **Pelatihan:** loss binary cross-entropy dengan bobot kelas positif sama dengan jumlah negatif dibagi jumlah positif (sekitar 2,2 pada Overture), Adam, weight decay 5e-4, maksimal 300 epoch, berhenti bila PR-AUC validasi tidak naik selama 40 epoch.
+- **Ruang pencarian pengaturan:** ukuran 32 atau 64, dropout 0,3 atau 0,5, laju belajar 0,01 atau 0,005, lapisan 1 sampai 3. Tiap kombinasi dicoba pada 5 pembagian data dan dipilih dari PR-AUC validasi saja.
+- **Pengaturan terpilih:** GCN 1 lapisan, ukuran 64, dropout 0,3, laju belajar 0,01. GraphSAGE 2 lapisan, ukuran 32, dropout 0,5, laju belajar 0,01 (`outputs/pengaturan_terbaik_overture.json`).
+- **Pengulangan akhir:** angka acak 0 sampai 9, pelatihan full-batch.
+- Akurasi tidak dipakai sebagai ukuran karena menjawab "belum ada" untuk semua kotak sudah benar sekitar 69%.
+- 
 ## Isi repository
 
 ```text
@@ -47,6 +70,43 @@ Tebakan acak untuk PR-AUC adalah 0,310. Angka dalam kurung adalah simpangan baku
 
 Pada OpenStreetMap hasilnya lebih rendah (PR-AUC sekitar 0,44 untuk kedua model, tebakan acak 0,175), dan itu alasan kami menambah sumber Overture. Selisih GCN dan GraphSAGE jauh di bawah simpangan baku, jadi kami tidak menyimpulkan salah satunya lebih baik. Uji dengan busur dibuang atau diacak juga memberi skor yang hampir sama, sehingga manfaat graf belum terbukti pada data ini.
 
+### Perbandingan OpenStreetMap dan Overture
+
+Tebakan acak PR-AUC sama dengan proporsi kotak berlabel 1, jadi berbeda antar sumber. Kolom terakhir adalah PR-AUC setelah dikoreksi tebakan acak, yaitu (PR-AUC − acak) / (1 − acak).
+
+| Sumber | Kotak berlabel 1 | Tebakan acak | PR-AUC GCN | PR-AUC GraphSAGE | Terkoreksi (GCN / GraphSAGE) |
+|---|---|---|---|---|---|
+| OpenStreetMap | 187 (17,5%) | 0,175 | 0,442 | 0,440 | sekitar 0,32 / 0,32 |
+| Overture | 331 (31,0%) | 0,310 | 0,619 | 0,632 | sekitar 0,45 / 0,47 |
+
+Label kedua sumber tidak persis sebanding karena toko dikenali dari sumber yang berbeda.
+
+### Apakah graf berperan?
+
+PR-AUC pada data Overture dengan tiga versi busur (rata-rata 5 pengulangan):
+
+| Model | Busur asli | Tanpa busur | Busur diacak |
+|---|---|---|---|
+| GCN | 0,606 | 0,614 | 0,611 |
+| GraphSAGE | 0,617 | 0,592 | 0,621 |
+
+Selisihnya jauh di bawah simpangan baku (sekitar 0,03 sampai 0,09). Dugaan kami, yang belum diuji, graf terlalu jarang (rata-rata 3,2 tetangga) dan label antartetangga hanya agak mirip (assortativity 0,13 pada Overture, 0,18 pada OSM).
+
+### Pembagian per blok wilayah
+
+Kota dibagi menjadi 47 blok (6 × 6 kotak), dan satu blok utuh masuk ke latih, validasi, atau uji, untuk mengurangi risiko data uji "mengintip" lewat tetangga yang mirip. Hasil ada di `outputs/hasil_pembagian_blok_overture.csv` (10 pengulangan).
+
+| Model | Busur asli | Tanpa busur |
+|---|---|---|
+| GCN | 0,584 | 0,583 |
+| GraphSAGE | 0,564 | 0,587 |
+
+Skor turun dibanding pembagian acak, tetapi masih sekitar dua kali tebakan acak pada pembagian ini (0,294).
+
+### Jumlah lapisan
+
+GCN yang dipaksa 2 lapisan mendapat PR-AUC 0,599 (0,098), lebih rendah dari GCN 1 lapisan terpilih (0,619). Lima kombinasi teratas pada pencarian pengaturan skornya berdekatan, jadi pilihan jumlah lapisan tidak tegas. Lihat `outputs/hasil_dua_lapisan_overture.csv` dan `outputs/hasil_pencarian_pengaturan_overture.csv`.
+
 ## Kandidat lokasi
 
 Daftar 20 kandidat teratas (kotak berlabel 0 dengan peluang tertinggi) ada di `outputs/kandidat_lokasi_potensial_overture.csv`. Lima teratas:
@@ -60,6 +120,10 @@ Daftar 20 kandidat teratas (kotak berlabel 0 dengan peluang tertinggi) ada di `o
 | 5 | 671 | 0,812 |
 
 Petanya ada di `outputs/peta_lokasi_potensial_overture.png`.
+
+### Pemeriksaan manual lewat Google Maps
+
+Berkas `outputs/cek_manual_google_maps_overture.csv` berisi 55 kotak untuk diperiksa manual: 20 kandidat teratas dan kotak berlabel 0 acak sebagai pembanding, masing-masing dengan tautan Google Maps ke titik tengah kotak. Tujuannya melihat apakah kandidat lebih sering sudah punya minimarket yang belum tercatat dibanding kotak label 0 acak. Kolom `hasil_manual` saat ini belum diisi, jadi kandidat belum diperiksa di lapangan.
 
 ## Catatan
 
